@@ -1,0 +1,10 @@
+11/19 9:21pm. add_edge. Symptom: failed to properly "do nothing" if x or y was not a vertex or if the edge already existed
+    Cause: thought when it said "do nothing" it meant don't need to do anything in the code but realized that was silly and that it meant to have the function return nothing Fix: return; in both cases
+
+11/19 9:21pm. remove_edge. Symptom: same problem as add_edge
+    Cause: thought when it said "do nothing" it meant don't need to do anything in the code but realized that was silly and that it meant to have the function return nothing Fix: return; in both cases
+
+11/19 10:16pm. remove_edge. Symptom: When running the tests a bunch were failing 
+    Cause: i missed an exclamation mark in the if(!has_edge(x,y)) return; check, I instead typed if(has_edge(x,y)) return; Fix: added the ! in front of has_edge
+
+These concluded the main bugs I had while coding. Everything else I messed up I caught before running/getting output that caused me to need to spend time searching for a bug so I wasn't sure if I needed to document those cases.
