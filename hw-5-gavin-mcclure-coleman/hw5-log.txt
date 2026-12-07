@@ -1,8 +1,12 @@
 12/6, 2:16 pm.  BUG: had an issue running make at first because I didn't have dfs_algos.h and adj_list.h from our previous homework within the correct scope
                 FIX: Transfered over the files needed to run from my previous homework assignment
 
-12/6, 6:32 pm. 
+12/7, 1:18 am. BUG: in transitive_reduction I accidentally missed the '!' in front of the added_flag check causing it to check for true rather than false which I was blind and didnt see for a while
+               FIX: added the missing '!' fixed the issue
 
-12/6,
+12/7. 1:50 am. BUG: in euler_path I didn't have a check for the case for a graph with no edges, after reading through the assignment description I caught that I had missed it
+               FIX: added the quick check if (edge_total == 0)
 
-12/6,
+12/7 1:58 am. BUG: in euler_path I realized it was returning a reversed graph
+              FIX: called std::reverse to make sure the graph was put back into the correct orientation
+
