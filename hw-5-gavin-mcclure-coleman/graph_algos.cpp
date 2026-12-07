@@ -360,13 +360,13 @@ EdgeMap max_flow(const Network& network, int s, int t)
       break;
     }
 
-    int bottleneck = -1;
+    int delta_p = -1;
     for (size_t i = 0; i + 1 < path.size(); ++i){
       int u = path[i];
       int v = path[i + 1];
       int cap = res.capacity[{u, v}];
-      if (bottleneck == -1 || cap < bottleneck) {
-        bottleneck = cap;
+      if (delta_p == -1 || cap < delta_p) {
+        delta_p = cap;
       }
     }
 
@@ -374,9 +374,9 @@ EdgeMap max_flow(const Network& network, int s, int t)
       int u = path[i];
       int v = path[i+1];
       if (network.graph.has_edge(u, v)){
-        flow[{u, v}] += bottleneck;
+        flow[{u, v}] += delta_p;
       } else {
-        flow[{v, u}] -= bottleneck;
+        flow[{v, u}] -= delta_p;
       }
     }
   }

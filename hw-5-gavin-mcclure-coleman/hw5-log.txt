@@ -10,3 +10,9 @@
 12/7 1:58 am. BUG: in euler_path I realized it was returning a reversed graph
               FIX: called std::reverse to make sure the graph was put back into the correct orientation
 
+12/7 11:39 am. BUG: while trying to run one of my graphs I got this error for a couple of them
+                    terminate called after throwing an instance of 'std::invalid_argument'
+                    what():  stoi
+                    Aborted                    (core dumped) ./hw5 flow graphs/3A_flow.txt
+               FIX: It was caused by my formatting inside the file and after i fixed it to match the formatting of the other tests provided it worked
+
