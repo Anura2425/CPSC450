@@ -1,0 +1,8 @@
+12/6, 2:16 pm.  BUG: had an issue running make at first because I didn't have dfs_algos.h and adj_list.h from our previous homework within the correct scope
+                FIX: Transfered over the files needed to run from my previous homework assignment
+
+12/6, 6:32 pm. 
+
+12/6,
+
+12/6,
