@@ -1,5 +1,5 @@
 // FILE: hw6_algos.cpp
-// NAME: <your name>
+// NAME: Gavin McClure-Coleman
 // DATE: Fall, 2026
 // DESC: Function definitions for the minimum spanning tree and 0-1
 //       knapsack functions.
@@ -14,7 +14,34 @@
 
 std::set<std::pair<int,int>> prim_mst(const WeightedGraph& g)
 {
-  // TODO
+  int n = g.graph.vertex_count();
+  if (n <= 1){
+    return {};
+  }
+
+  int s = 0; // arbitrary starting vertex
+  std::set<int> x = {s};
+  std::set<std::pair<int,int>> T;
+
+  while(static_cast<int>(x.size()) < n){
+    bool has_best = false;
+    int best_weight = 0;
+    std::pair<int, int> best_edge = {0, 0};
+    int next_vertex = -1;
+
+    for (int u : x){
+      for (int v : g.graph.adj(u)){
+        if (x.find(v) == x.end()){
+          auto iter = g.weight.find({u, v});
+          if (){
+
+          }
+        }
+      }
+    }
+  }
+
+
   return {};
 }
 
