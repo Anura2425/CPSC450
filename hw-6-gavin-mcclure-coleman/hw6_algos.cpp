@@ -32,17 +32,25 @@ std::set<std::pair<int,int>> prim_mst(const WeightedGraph& g)
     for (int u : x){
       for (int v : g.graph.adj(u)){
         if (x.find(v) == x.end()){
-          auto iter = g.weight.find({u, v});
-          if (){
-
+          int w = g.weight.at({u, v});
+          std::pair<int, int> candidate = {std::min(u, v), std::max(u, v)};
+          if (!has_best || w < best_weight || (w == best_weight && candidate < best_edge)){
+            has_best = true;
+            best_weight = w;
+            best_edge = candidate;
+            next_vertex = v;
           }
         }
       }
     }
+    if (!has_best || next_vertex == -1){
+      break;
+    }
+    x.insert(next_vertex);
+    T.insert(best_edge);
   }
 
-
-  return {};
+  return T;
 }
 
 std::vector<std::tuple<int,int,int>> sorted_edges(const WeightedGraph& g)
@@ -58,15 +66,61 @@ std::vector<std::tuple<int,int,int>> sorted_edges(const WeightedGraph& g)
 
 bool connected(const AdjList& g, int x, int y)
 {
-  // TODO
+  if (!g.has_vertex(x) || !g.has_vertex(y)){
+    return false;
+  }
+  if (x == y) {
+    return true;
+  }
+
+  int n = g.vertex_count();
+  std::vector<bool> visited(n, false);
+  std::queue<int> q;
+  visited[x] = true;
+  q.push(x);
+
+  while (!q.empty()){
+    int curr = q.front();
+    q.pop();
+    for(int nxt : g.adj(curr)){
+      if (nxt == y){
+        return true;
+      }
+      if (!visited[nxt]){
+        visited[nxt] = true;
+        q.push(nxt);
+      }
+    }
+  }
   return false;
 }
 
 std::set<std::pair<int,int>> kruskal_mst(const WeightedGraph& g)
 {
-  // TODO
-  return {};
-}
+  int n = g.graph.vertex_count();
+  if (n <= 1){
+    return {};
+  }
+  
+  AdjList mst_graph(n);
+  std::set<std::pair<int,int>> T;
+  auto edges = sorted_edges(g);
+
+  for (const auto& edge : edges){
+    int x = std::get<1>(edge);
+    int y = std::get<2>(edge);
+    if (!connected(mst_graph, x, y)){
+      mst_graph.add_edge(x, y);
+      mst_graph.add_edge(y, x);
+      T.insert({std::min(x,y), std::max(x,y)});
+      if (static_cast<int>(T.size()) == n - 1) {
+        break;
+      }
+    }
+  }
+
+  return T;
+} 
 
 //----------------------------------------------------------------------
 // Dynamic programming
@@ -75,12 +129,48 @@ std::set<std::pair<int,int>> kruskal_mst(const WeightedGraph& g)
 Table knapsack(const std::vector<int>& values,
                const std::vector<int>& weights, int capacity)
 {
-  // TODO
-  return {};
+  int n = static_cast<int>(weights.size());
+  if (capacity < 0) {
+    return {};
+  }
+  
+  Table A(n + 1, std::vector<int>(capacity + 1, 0));
+
+  for (int i = 1; i <= n; ++i){
+    int val = values[i - 1];
+    int wt = weights[i - 1];
+    for (int w = 0; w <= capacity; ++w){
+      int without = A[i-1][w];
+      if (wt <= w){
+        int with = val + A[i-1][w -wt];
+        A[i][w] = std::max(without, with);
+      } else {
+        A[i][w] = without;
+      }
+    }
+  }
+  return A;
 }
 
 std::set<int> knapsack_items(const Table& A, const std::vector<int>& weights)
 {
-  // TODO
-  return {};
+  std::set<int> picked;
+  if (A.empty() || A[0].empty() || weights.empty()){
+    return picked;
+  }
+  
+  int n = weights.size();
+  int i = std::min(n, static_cast<int>(A.size()) - 1);
+  int w = (A[0].size()) - 1;
+
+  while (i > 0 && w >= 0){
+    if (A[i][w] != A[i-1][w]){
+      int idx = i - 1;
+      picked.insert(idx);
+      w -= weights[idx];
+    }
+    --i;
+  }
+  
+  return picked;
 }
