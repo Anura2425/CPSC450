@@ -1,5 +1,8 @@
-12/8, (time) pm. prim_mst. 
+12/8, (time) 9:04pm. prim_mst.  PROBLEM: I messed up the ordering in prim_mst of edge pairs. i.e is_spanning_tree or t == expected fails because an edge is inserted as (u, v) with u > v (for example (5, 4) instead of (4, 5)).
+                                FIX: normalized by using std::min(u,v), std::max(u,v) instead of inserting {u, v} directly into T
 
-12/11, 11:41pm. knapsack_items. Symptom, std::min(n, A.size()) - 1; was giving an error. 
+12/11, 11:41pm. knapsack_items. PROBLEM: std::min(n, A.size()) - 1; was giving an error. 
                                 FIX: needed to static cast to an int like this 
                                 std::min(n, static_cast<int>(A.size()) - 1); 
+12/11 12:55pm. knapsack_items   PROBLEM: I was accidentally checking wt < w which meant that knapsack computes values that exceed cap or misses combos
+                                FIX: check wt <= w instead of wt < w
